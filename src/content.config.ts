@@ -14,6 +14,10 @@ const articles = defineCollection({
   schema: z.object({
     title: z.string(),
     standfirst: z.string(),
+    // Search and social metadata; fall back to title and standfirst.
+    seoTitle: z.string().optional(),
+    description: z.string().optional(),
+    updated: z.coerce.date().optional(),
     rubric: z.enum(rubricSlugs),
     format: z.enum(['essay', 'interview', 'explainer', 'report']).default('essay'),
     tags: z.array(z.enum(tagList)).max(4).default([]),
@@ -26,6 +30,7 @@ const articles = defineCollection({
     order: z.number().default(100),
     // Cover image (path under public/, e.g. /images/kinship.jpg) with optional caption.
     cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     coverCaption: z.string().optional(),
     coverCredit: z.string().optional(),
     // Typographic cover, used when there is no image. *word* highlights a word.

@@ -26,6 +26,9 @@ Article frontmatter (only `title`, `standfirst` and `rubric` are required):
     date (YYYY-MM-DD), readingTime (minutes)
     featured      true puts it in the big card on the homepage
     order         homepage order, low first
+    seoTitle, description                search title and meta description (fall back to title, standfirst)
+    updated (YYYY-MM-DD)                 date of the last substantial change
+    coverAlt                             alt text for the cover, also used in social cards
     cover, coverCaption                  image path under public/, e.g. /images/x.jpg
     coverKicker, coverLines, coverNote   typographic cover when there is no image
     takeaways, sourceNote, bookmark, faq, references
